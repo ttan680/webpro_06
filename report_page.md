@@ -4,20 +4,20 @@
 
 ---
 
-## 1. 映画・アニメ記録システム（`/works`）
+## 1. 映画・アニメ記録システム（`/watch`）
 
 #### ページ遷移図
 
 ```mermaid
 stateDiagram-v2
     [*] --> list : 一覧表示
-    list : 一覧表示 (/works)
-    detail : 詳細表示 (/works/：number)
-    edit : 編集 (/works/edit/：number)
-    update : 更新処理 (POST /works/update/：number)
-    create : 新規登録 (/works/create)
-    store : 新規登録処理 (POST /works)
-    delete : 削除処理 (/works/delete/：number)
+    list : 一覧表示 (/watch)
+    detail : 詳細表示 (/watch/：number)
+    edit : 編集 (/watch/edit/：number)
+    update : 更新処理 (POST /watch/update/：number)
+    create : 新規登録 (/watch/create)
+    store : 新規登録処理 (POST /watch)
+    delete : 削除処理 (/watch/delete/：number)
 
     list --> detail : 作品を選択
     detail --> list : 一覧に戻る
@@ -41,11 +41,11 @@ stateDiagram-v2
 
 | 機能 | 表示・フォーム (Method / URL) | 実際の処理 (Method / URL) |
 |---|---|---|
-| 一覧 | `GET /works` | - |
-| 新規登録 | `GET /works/create` | `POST /works` |
-| 詳細表示 | `GET /works/:number` | - |
-| 削除 | （詳細画面に削除リンクを配置） | `GET /works/delete/:number` |
-| 編集・更新 | `GET /works/edit/:number` | `POST /works/update/:number` |
+| 一覧 | `GET /watch` | - |
+| 新規登録 | `GET /watch/create` | `POST /watch` |
+| 詳細表示 | `GET /watch/:number` | - |
+| 削除 | （詳細画面に削除リンクを配置） | `GET /watch/delete/:number` |
+| 編集・更新 | `GET /watch/edit/:number` | `POST /watch/update/:number` |
 
 ### スキーマ
 
