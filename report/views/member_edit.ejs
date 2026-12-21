@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+
+  <form action="/members/update/<%= id %>" method="POST">
+    <table>
+      <tr>
+        <th>項目</th>
+        <th>データ</th>
+      </tr>
+      <tr>
+        <td>ID</td>
+        <td><%= data.id %></td>
+      </tr>
+      <tr>
+        <td>学籍番号</td>
+        <td>
+          <input type="text" name="student_id"
+                 value="<%= data.student_id %>" required>
+        </td>
+      </tr>
+      <tr>
+        <td>氏名</td>
+        <td>
+          <input type="text" name="name"
+                 value="<%= data.name %>" required>
+        </td>
+      </tr>
+      <tr>
+        <td>学年</td>
+        <td>
+          <input type="number" name="grade"
+                 value="<%= data.grade %>" min="1" max="4" required>
+        </td>
+      </tr>
+      <tr>
+        <td>役職・担当</td>
+        <td>
+          <input type="text" name="role"
+                 value="<%= data.role %>">
+        </td>
+      </tr>
+      <tr>
+        <td>学部・学科</td>
+        <td>
+          <input type="text" name="department"
+                 value="<%= data.department %>" required>
+        </td>
+      </tr>
+    </table>
+
+    <input type="submit" value="更新">
+  </form>
+
+  <a href="/members">一覧に戻る</a>
+</body>
+</html>

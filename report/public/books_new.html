@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>新規登録</title>
+</head>
+<body>
+  <h2>新規登録</h2>
+
+  <form action="/books" method="POST">
+    <label for="title">書籍名：</label>
+    <input type="text" id="title" name="title" required><br>
+
+    <label for="author">著者名：</label>
+    <input type="text" id="author" name="author" required><br>
+
+    <label for="publisher">出版社：</label>
+    <input type="text" id="publisher" name="publisher" required><br>
+
+    <label for="status">読書状況：</label>
+    <input type="text" id="status" name="status" placeholder="未読・読書中・読了など" required><br>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <a href="/books">一覧に戻る</a>
+</body>
+</html>

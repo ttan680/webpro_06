@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>映画・アニメ記録</title>
+</head>
+<body>
+  <h2>映画・アニメ一覧</h2>
+
+  <a href="/movie/create">追加</a>
+
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>作品名</th>
+      <th>監督</th>
+      <th>公開年</th>
+    </tr>
+    <% let number = 0 %>
+    <% for (let row of data) { %>
+    <tr>
+      <td><%= row.id %></td>
+      <td><a href="/movie/<%= number %>"><%= row.title %></a></td>
+      <td><%= row.director %></td>
+      <td><%= row.year %></td>
+    </tr>
+    <% number++ %>
+    <% } %>
+  </table>
+</body>
+</html>

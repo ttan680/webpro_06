@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の詳細</title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+
+  <table>
+    <tr>
+      <th>項目</th>
+      <th>データ</th>
+    </tr>
+    <tr>
+      <td>ID</td>
+      <td><%= data.id %></td>
+    </tr>
+    <tr>
+      <td>学籍番号</td>
+      <td><%= data.student_id %></td>
+    </tr>
+    <tr>
+      <td>氏名</td>
+      <td><%= data.name %></td>
+    </tr>
+    <tr>
+      <td>学年</td>
+      <td><%= data.grade %></td>
+    </tr>
+    <tr>
+      <td>役職・担当</td>
+      <td><%= data.role %></td>
+    </tr>
+    <tr>
+      <td>学部・学科</td>
+      <td><%= data.department %></td>
+    </tr>
+  </table>
+
+  <a href="/members">一覧に戻る</a>
+  <a href="/members/edit/<%= id %>">編集</a>
+  <a href="/members/delete/<%= id %>">削除</a>
+</body>
+</html>

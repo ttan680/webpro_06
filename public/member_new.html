@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>メンバー新規登録</title>
+</head>
+<body>
+  <h2>メンバー新規登録</h2>
+
+  <form action="/members" method="POST">
+    <label for="student_id">学籍番号：</label><br>
+    <input type="text" id="student_id" name="student_id" required><br>
+
+    <label for="name">氏名：</label><br>
+    <input type="text" id="name" name="name" required><br>
+
+    <label for="grade">学年：</label><br>
+    <input type="number" id="grade" name="grade" min="1" max="4" required><br>
+
+    <label for="role">役職・担当：</label><br>
+    <input type="text" id="role" name="role"><br>
+
+    <label for="department">学部・学科：</label><br>
+    <input type="text" id="department" name="department" required><br>
+
+    <input type="submit" value="登録">
+  </form>
+
+  <a href="/members">一覧に戻る</a>
+</body>
+</html>

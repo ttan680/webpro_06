@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %>の編集</title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+
+  <form action="/books/update/<%= id %>" method="POST">
+    <table>
+      <tr>
+        <th>項目</th>
+        <th>データ</th>
+      </tr>
+      <tr>
+        <td>ID</td>
+        <td><%= data.id %></td>
+      </tr>
+      <tr>
+        <td>書籍名</td>
+        <td>
+          <input type="text" name="title"
+                 value="<%= data.title %>" required>
+        </td>
+      </tr>
+      <tr>
+        <td>著者名</td>
+        <td>
+          <input type="text" name="author"
+                 value="<%= data.author %>" required>
+        </td>
+      </tr>
+      <tr>
+        <td>出版社</td>
+        <td>
+          <input type="text" name="publisher"
+                 value="<%= data.publisher %>" required>
+        </td>
+      </tr>
+      <tr>
+        <td>読書状況</td>
+        <td>
+          <input type="text" name="status"
+                 value="<%= data.status %>" required>
+        </td>
+      </tr>
+    </table>
+
+    <input type="submit" value="更新">
+  </form>
+
+  <a href="/books">一覧に戻る</a>
+</body>
+</html>

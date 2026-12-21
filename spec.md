@@ -15,22 +15,22 @@
 
 | ページ | 表示・入力する内容 | 主な操作 |
 |---|---|---|
-| 一覧ページ（`/watch`） | 登録されている作品の作品名、監督、公開年を一覧表示する。 | 各作品の詳細表示、新規登録ページへの移動 |
-| 詳細ページ（`/watch/:number`） | 選択した作品のID、å作品名、監督、公開年を表示する。 | 一覧ページへ戻る、編集ページへ移動する、作品を削除する |
-| 新規登録ページ（`/watch/create`） | 作品名、監督、公開年の入力欄を表示する。 | 入力した作品情報の登録、一覧ページへ戻る |
-| 編集ページ（`/watch/edit/:number`） | 選択した作品の作品名、監督、公開年を現在の値を初期値として表示する。 | 入力内容の更新、一覧ページへ戻る |
+| 一覧ページ（`/movie`） | 登録されている作品の作品名、監督、公開年を一覧表示する。 | 各作品の詳細表示、新規登録ページへの移動 |
+| 詳細ページ（`/movie/:number`） | 選択した作品のID、å作品名、監督、公開年を表示する。 | 一覧ページへ戻る、編集ページへ移動する、作品を削除する |
+| 新規登録ページ（`/movie/create`） | 作品名、監督、公開年の入力欄を表示する。 | 入力した作品情報の登録、一覧ページへ戻る |
+| 編集ページ（`/movie/edit/:number`） | 選択した作品の作品名、監督、公開年を現在の値を初期値として表示する。 | 入力内容の更新、一覧ページへ戻る |
 
 ### 1-4. ページ遷移
 ```mermaid
 stateDiagram-v2
     [*] --> list : 一覧表示
-    list : 一覧表示F (/watch)
-    detail : 詳細表示 (/watch/：number)
-    edit : 編集 (/watch/edit/：number)
-    update : 更新処理 (POST /watch/update/：number)
-    create : 新規登録 (/watch/create)
-    store : 新規登録処理 (POST /watch)
-    delete : 削除処理 (/watch/delete/：number)
+    list : 一覧表示F (/movie)
+    detail : 詳細表示 (/movie/：number)
+    edit : 編集 (/movie/edit/：number)
+    update : 更新処理 (POST /movie/update/：number)
+    create : 新規登録 (/movie/create)
+    store : 新規登録処理 (POST /movie)
+    delete : 削除処理 (/movie/delete/：number)
 
     list --> detail : 作品を選択
     detail --> list : 一覧に戻る
@@ -52,23 +52,23 @@ stateDiagram-v2
 
 | 機能 | 表示・フォーム (Method / URL) | 実際の処理 (Method / URL) |
 |---|---|---|
-| 一覧 | `GET /watch` | - |
-| 新規登録 | `GET /watch/create` | `POST /watch` |
-| 詳細表示 | `GET /watch/:number` | - |
-| 削除 | （詳細画面に削除リンクを配置） | `GET /watch/delete/:number` |
-| 編集・更新 | `GET /watch/edit/:number` | `POST /watch/update/:number` |
+| 一覧 | `GET /movie` | - |
+| 新規登録 | `GET /movie/create` | `POST /movie` |
+| 詳細表示 | `GET /movie/:number` | - |
+| 削除 | （詳細画面に削除リンクを配置） | `GET /movie/delete/:number` |
+| 編集・更新 | `GET /movie/edit/:number` | `POST /movie/update/:number` |
 
 ### 1-6. リソースごとの機能の詳細
 
 | Method / URL | 処理内容 | 処理後の遷移 |
 |---|---|---|
-| `GET /watch` | `works` 配列に保存されている作品を取得し、一覧ページに表示する。 | 一覧ページを表示する。 |
-| `GET /watch/create` | 作品の新規登録フォームを表示する。 | 新規登録ページを表示する。 |
-| `POST /watch` | フォームから作品名、監督、公開年を受け取り、新しい作品データを `works` 配列に追加する。 | `/watch` へリダイレクトする。 |
-| `GET /watch/:number` | URLパラメータで指定された位置の作品データを取得し、詳細ページに表示する。 | 詳細ページを表示する。 |
-| `GET /watch/edit/:number` | 指定された作品データを取得し、現在の値を入力欄に設定した編集フォームを表示する。 | 編集ページを表示する。 |
-| `POST /watch/update/:number` | 指定された作品データについて、フォームから受け取った作品名、監督、公開年に更新する。 | `/watch` へリダイレクトする。 |
-| `GET /watch/delete/:number` | URLパラメータで指定された作品データを `works` 配列から削除する。 | `/watch` へリダイレクトする。 |
+| `GET /movie` | `works` 配列に保存されている作品を取得し、一覧ページに表示する。 | 一覧ページを表示する。 |
+| `GET /movie/create` | 作品の新規登録フォームを表示する。 | 新規登録ページを表示する。 |
+| `POST /movie` | フォームから作品名、監督、公開年を受け取り、新しい作品データを `works` 配列に追加する。 | `/movie` へリダイレクトする。 |
+| `GET /movie/:number` | URLパラメータで指定された位置の作品データを取得し、詳細ページに表示する。 | 詳細ページを表示する。 |
+| `GET /movie/edit/:number` | 指定された作品データを取得し、現在の値を入力欄に設定した編集フォームを表示する。 | 編集ページを表示する。 |
+| `POST /movie/update/:number` | 指定された作品データについて、フォームから受け取った作品名、監督、公開年に更新する。 | `/movie` へリダイレクトする。 |
+| `GET /movie/delete/:number` | URLパラメータで指定された作品データを `works` 配列から削除する。 | `/movie` へリダイレクトする。 |
 
 ---
 
@@ -91,7 +91,7 @@ stateDiagram-v2
 
 | ページ | 表示・入力する内容 | 主な操作 |
 |---|---|---|
-| 一覧ページ（`/members`） | 登録されているメンバーの学籍番号、氏名、学年、役職・担当を一覧表示する。 | 各メンバーの詳細表示、新規登録ページへの移動 |
+| 一覧ページ（`/members`） | 登録されているメンバーの学籍番号、氏名、学年、役職・担当，学部・学科を一覧表示する。 | 各メンバーの詳細表示、新規登録ページへの移動 |
 | 詳細ページ（`/members/:number`） | 選択したメンバーのID、学籍番号、氏名、学年、役職・担当、学部・学科を表示する。 | 一覧ページへ戻る、編集ページへ移動する、メンバーを削除する |
 | 新規登録ページ（`/members/create`） | 学籍番号、氏名、学年、役職・担当、学部・学科の入力欄を表示する。 | 入力したメンバー情報の登録、一覧ページへ戻る |
 | 編集ページ（`/members/edit/:number`） | 選択したメンバーの各項目を現在の値を初期値として表示する。 | 入力内容の更新、一覧ページへ戻る |

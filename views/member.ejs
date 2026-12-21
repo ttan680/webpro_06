@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>サークルメンバー管理</title>
+</head>
+<body>
+  <h2>メンバー一覧</h2>
+
+  <a href="/members/create">追加</a>
+
+  <table>
+    <tr>
+      <tr>
+      <th>学籍番号</th>
+      <th>氏名</th>
+      <th>学年</th>
+      <th>役職・担当</th>
+      <th>学部・学科</th>
+</tr>
+    </tr>
+    <% let number = 0 %>
+    <% for (let row of data) { %>
+    <tr>
+      <td><a href="/members/<%= number %>"><%= row.student_id %></a></td>
+      <td><%= row.name %></td>
+      <td><%= row.grade %></td>
+      <td><%= row.role %></td>
+      <td><%= row.department %></td>
+    </tr>
+    <% number++ %>
+    <% } %>
+  </table>
+</body>
+</html>
