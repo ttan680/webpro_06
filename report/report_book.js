@@ -1,3 +1,6 @@
+
+"use strict";
+
 const express = require("express");
 const app = express();
 app.use(express.urlencoded({ extended: true }));
@@ -27,8 +30,12 @@ app.get("/books/create", (req, res) => {
 
 // 詳細表示
 app.get("/books/:number", (req, res) => {
-  const number = req.params.number;
+  const number = Number(req.params.number);
   const detail = books[number];
+
+  if (!detail) {
+    return res.status(404).send("指定された書籍データが見つかりません");
+  }
 
   res.render('books_detail', {
     id: number,
@@ -38,7 +45,13 @@ app.get("/books/:number", (req, res) => {
 
 // 削除処理
 app.get("/books/delete/:number", (req, res) => {
-  books.splice(req.params.number, 1);
+  const number = Number(req.params.number);
+
+  if (!books[number]) {
+    return res.status(404).send("削除対象の書籍データが見つかりません");
+  }
+
+  books.splice(number, 1);
   res.redirect('/books');
 });
 
@@ -49,7 +62,9 @@ app.post("/books", (req, res) => {
   const author = req.body.author;
   const publisher = req.body.publisher;
   const status = req.body.status;
+
   books.push({ id: id, title: title, author: author, publisher: publisher, status: status });
+
   console.log(books);
   res.redirect('/books');
 });
