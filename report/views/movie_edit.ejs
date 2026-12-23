@@ -7,7 +7,7 @@
 <body>
   <h2><%= data.title %>の編集</h2>
 
-  <form action="/movie/update/<%= id %>" method="POST">
+  <form action="/movies/update/<%= id %>" method="POST">
     <table>
       <tr>
         <th>項目</th>
@@ -43,6 +43,6 @@
     <input type="submit" value="更新">
   </form>
 
-  <a href="/movie">一覧に戻る</a>
+  <a href="/movies">一覧に戻る</a>
 </body>
 </html>

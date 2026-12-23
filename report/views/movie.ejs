@@ -7,7 +7,7 @@
 <body>
   <h2>映画・アニメ一覧</h2>
 
-  <a href="/movie/create">追加</a>
+  <a href="/movies/create">追加</a>
 
   <table>
     <tr>
@@ -20,7 +20,7 @@
     <% for (let row of data) { %>
     <tr>
       <td><%= row.id %></td>
-      <td><a href="/movie/<%= number %>"><%= row.title %></a></td>
+      <td><a href="/movies/<%= number %>"><%= row.title %></a></td>
       <td><%= row.director %></td>
       <td><%= row.year %></td>
     </tr>
